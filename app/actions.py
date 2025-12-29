@@ -1,39 +1,63 @@
 import os
+import time
 import webbrowser
 import subprocess
-import sys
+import pyautogui
+from app.speak import speak
 
-def execute(action: str, input_text: str = ""):
-    action = action.lower()
-
-    if action == "open_vs_code":
-        open_vs_code()
-
-    elif action == "open_browser":
-        open_browser()
-
-    elif action == "create_folder":
-        create_folder(input_text)
-
-    else:
-        print(f"[!] Unknown action: {action}")
-
-def open_vs_code():
-    print("[ACTION] Opening VS Code...")
-    try:
-        path = r"C:\Users\vijay\AppData\Local\Programs\Microsoft VS Code\Code.exe"
-        subprocess.Popen([path])
-    except FileNotFoundError:
-        print("VS Code not found at the specified path.")
-
+def open_vscode():
+    os.system("code")
+    speak("VS Code opened")
 
 def open_browser():
-    print("[ACTION] Opening browser...")
     webbrowser.open("https://www.google.com")
+    speak("Browser opened")
 
-def create_folder(name: str):
-    if not name:
-        print("No folder name provided.")
-        return
-    print(f"[ACTION] Creating folder: {name}")
-    os.makedirs(name, exist_ok=True)
+def open_youtube():
+    webbrowser.open("https://youtube.com")
+    speak("YouTube opened")
+
+def open_leetcode():
+    webbrowser.open("https://leetcode.com/problemset/all/")
+    speak("LeetCode opened")
+
+def search_google(query):
+    webbrowser.open(
+        "https://www.google.com/search?q=" + query.replace(" ", "+")
+    )
+    speak("Searching Google")
+
+def search_leetcode(problem):
+    webbrowser.open(
+        "https://leetcode.com/problemset/all/?search=" +
+        problem.replace(" ", "%20")
+    )
+    speak("Searching LeetCode")
+
+def create_file(path):
+    with open(path, "w") as f:
+        f.write("")
+    speak("File created")
+
+def write_file(path, text):
+    with open(path, "a") as f:
+        f.write(text + "\n")
+    speak("Written to file")
+
+def type_text(text):
+    time.sleep(1)
+    pyautogui.write(text, interval=0.05)
+    speak("Typed")
+
+def press_enter():
+    pyautogui.press("enter")
+
+def press_ctrl_s():
+    pyautogui.hotkey("ctrl", "s")
+
+def run_command(cmd):
+    subprocess.Popen(cmd, shell=True)
+    speak("Command executed")
+
+def unknown():
+    speak("Command not implemented")

@@ -1,19 +1,38 @@
-from voice import listen
-from planner import plan_task
-from actions import execute
+from app.voice import listen
+from app.speak import speak
+from app.planner import plan
+from app.memory import save, initialize
+from app.config import WAKE_WORD, STOP_WORDS, SLEEP_WORDS
 
 def main():
-    print("Jarvis Core v0.4 (Voice + Actions)")
+    initialize()
+    speak("Jarvis online")
+    active = False
 
-    command = listen()
-    print("You said:", command)
+    while True:
+        command = listen()
+        if not command:
+            continue
 
-    plan = plan_task(command)
+        if any(w in command for w in STOP_WORDS):
+            speak("Shutting down")
+            break
 
-    for step in plan:
-        action = step.get("action")
-        input_text = step.get("input", "")
-        execute(action, input_text)
+        if any(w in command for w in SLEEP_WORDS):
+            active = False
+            speak("Sleeping")
+            continue
+
+        if WAKE_WORD in command:
+            active = True
+            speak("Yes")
+            continue
+
+        if not active:
+            continue
+
+        save(command)
+        plan(command)
 
 if __name__ == "__main__":
     main()

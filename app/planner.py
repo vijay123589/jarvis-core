@@ -1,18 +1,33 @@
-def plan_task(command: str):
-    command = command.lower()
+from app.actions import *
 
-    if "vs code" in command or "vscode" in command:
-        return [{"action": "open_vs_code"}]
+def plan(command):
 
-    if "browser" in command or "google" in command:
-        return [{"action": "open_browser"}]
+    if "open vscode" in command:
+        open_vscode()
 
-    if "create folder" in command:
-        name = command.replace("create folder", "").strip()
-        return [{"action": "create_folder", "input": name}]
+    elif "open browser" in command:
+        open_browser()
 
-    return [
-        {"action": "understand_command", "input": command},
-        {"action": "decide_tools"},
-        {"action": "prepare_execution"}
-    ]
+    elif "open youtube" in command:
+        open_youtube()
+
+    elif "open leetcode" in command:
+        open_leetcode()
+
+    elif command.startswith("search leetcode"):
+        search_leetcode(command.replace("search leetcode", "").strip())
+
+    elif command.startswith("search"):
+        search_google(command.replace("search", "").strip())
+
+    elif command.startswith("type"):
+        type_text(command.replace("type", "").strip())
+
+    elif command.startswith("create file"):
+        create_file(command.replace("create file", "").strip())
+
+    elif "save file" in command:
+        press_ctrl_s()
+
+    else:
+        unknown()
